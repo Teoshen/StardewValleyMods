@@ -266,5 +266,11 @@ internal class JuniperMenu : IClickableMenu
                 enabled ? Game1.textColor : Game1.textColor * 0.5f);
         }
     }
+
+    internal class ForestTab : JuniperTab
+    {
+
+    }
+
 }
 
