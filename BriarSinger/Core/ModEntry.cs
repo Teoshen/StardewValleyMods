@@ -66,6 +66,7 @@ namespace BriarSinger.Core
             SpaceEvents.BeforeGiftGiven += EventHandlers.GivingGift;
             helper.Events.GameLoop.UpdateTicking += EventHandlers.GameLoopUpdateTicking;
             helper.Events.Display.RenderedHud += EventHandlers.OnRenderedHud;
+            helper.Events.GameLoop.DayEnding += EventHandlers.OnDayEnding;
 
             helper.Events.World.BuildingListChanged += (s, e) =>
             {

@@ -8,12 +8,14 @@ using SpaceShared.APIs;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Buildings;
 using StardewValley.GameData.Buildings;
 using StardewValley.GameData.Objects;
 using StardewValley.GameData.Weapons;
 using StardewValley.Menus;
 using StardewValley.Tools;
 using System.Diagnostics;
+using static BriarSinger.Framework.JuniperMenu;
 using static BriarSinger.Spells.SpellValidation;
 
 namespace BriarSinger.Core
@@ -61,7 +63,7 @@ namespace BriarSinger.Core
             }
 
             //Add Juniper tree tile action
-            GameLocation.RegisterTileAction(Buildings.OpenAction, (location, args, who, tile) =>
+            GameLocation.RegisterTileAction(JuniperBuilding.OpenAction, (location, args, who, tile) =>
             {
                 Game1.activeClickableMenu = new JuniperMenu();
                 return true;
@@ -111,9 +113,9 @@ namespace BriarSinger.Core
              //   e.LoadFromModFile<Texture2D>("BriarSinger/assets/interface/buildings/juniperstagetest.png", AssetLoadPriority.Medium);
 
             if (e.NameWithoutLocale.IsEquivalentTo("Data/Buildings"))
-              e.Edit(asset => Buildings.EditBuildingData(asset.AsDictionary<string,  BuildingData>().Data));
+              e.Edit(asset => JuniperBuilding.EditBuildingData(asset.AsDictionary<string,  BuildingData>().Data));
             if (e.NameWithoutLocale.IsEquivalentTo("BriarSinger/buildings"))
-                Buildings.LoadTexture(e);
+                JuniperBuilding.LoadTexture(e);
 
 
             //   e.Edit(Buildings.Edit);
@@ -162,7 +164,7 @@ namespace BriarSinger.Core
                 if (Game1.player.CurrentItem?.QualifiedItemId == Objects.QualifiedSeedId
                     && e.Button.IsActionButton())
                 {                    
-                    Game1.activeClickableMenu = new CarpenterMenu(Buildings.JuniperBuilder);                    
+                    Game1.activeClickableMenu = new CarpenterMenu(JuniperBuilding.JuniperBuilder);                    
                 }
                 
                 ModEntry.FixMana(caster); //remove this later after mana is set up TODO
@@ -234,6 +236,17 @@ namespace BriarSinger.Core
         {
             SpellValidation.CooldownHelper.OnDayStarted(); //resets daily cast spells
             //TODO add mana fill here
+        }
+
+        public void OnDayEnding(object sender, DayEndingEventArgs e)
+        {
+            if (!Context.IsMainPlayer) return;
+
+            Building tree = JuniperBuilding.Find();
+            if (tree == null || !ForestUpgrades.IsPending(tree)) return;
+
+            JuniperBuilding.SetStage(tree, JuniperBuilding.GetStage(tree) + 1);
+            ForestUpgrades.ClearPending(tree);
         }
         
         

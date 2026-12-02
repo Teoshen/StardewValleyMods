@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace BriarSinger.Framework
 {
-    internal class Buildings
+    internal class JuniperBuilding
     {       
         public const string JuniperBuilder = Id;
 
@@ -95,6 +95,14 @@ namespace BriarSinger.Framework
             stage = Math.Clamp(stage, 1, StageCount);
             building.skinId.Value = stage == 1 ? null : SkinId(stage);
             building.resetTexture();
+        }
+
+        public static Building Find() =>
+            Game1.getFarm().buildings.FirstOrDefault(b => b.buildingType.Value == Id);
+
+        public static void PlayAdvanceAnimation(Building tree)
+        {
+            //TODO add animation after hitting the advance button
         }
     }
 }
