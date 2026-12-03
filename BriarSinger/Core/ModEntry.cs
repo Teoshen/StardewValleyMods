@@ -72,7 +72,7 @@ namespace BriarSinger.Core
             {
                 foreach (var building in e.Added)
                 {
-                    if (building.buildingType.Value != "Buildings.Id") continue;
+                    if (building.buildingType.Value != JuniperBuilding.Id) continue;
 
                     Item seed = Game1.player.Items.FirstOrDefault(i => i?.QualifiedItemId == Objects.QualifiedSeedId);
                     if (seed != null)
