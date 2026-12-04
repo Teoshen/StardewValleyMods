@@ -324,7 +324,7 @@ namespace BriarSinger.Spells
 
 
         //The static thing that collects all the spelldata
-        public static List<ISpellData> AllSpells = new() { RootsSpell, HealSpell, TimberSpell, RejuvenateSpell, ShockwaveSpell, GrassGrowthSpell, FruitTreeGrowthSpell, TreeGrowthSpell }; //TODO add the other spells here as I make them. PowerChordSpell is on the weapon and LeafBarrage is its own key so they are intentionally not included.
+        public static List<ISpellData> AllSpells = new() { RootsSpell, HealSpell, TimberSpell, RejuvenateSpell, ShockwaveSpell, GrassGrowthSpell, FruitTreeGrowthSpell, TreeGrowthSpell, CropGrowthSpell }; //TODO add the other spells here as I make them. PowerChordSpell is on the weapon and LeafBarrage is its own key so they are intentionally not included.
 
         public static ISpellData ActiveSpell { get; set; } = RootsSpell; //default active spell
     }
