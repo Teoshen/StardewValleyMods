@@ -303,6 +303,7 @@ namespace BriarSinger.Spells
             Description = "Crops in an area are coaxed a few days closer to harvest.", //TODO i18n
             ManaCost = (caster) => 0.4f * caster.GetMaxMana(),
             CooldownSeconds = 20f,
+            MaxCastsPerDay = 2,
             XpReward = 8,
             CastTimeSeconds = 2f,
             Range = 320,
