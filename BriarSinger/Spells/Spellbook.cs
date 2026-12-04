@@ -295,6 +295,30 @@ namespace BriarSinger.Spells
             }
         };
 
+        // CropGrowth
+        public static SpellData<Vector2> CropGrowthSpell { get; } = new SpellData<Vector2>
+        {
+            Id = "CropGrowth",
+            Name = "Crop Growth", //TODO i18n
+            Description = "Crops in an area are coaxed a few days closer to harvest.", //TODO i18n
+            ManaCost = (caster) => 0.4f * caster.GetMaxMana(),
+            CooldownSeconds = 20f,
+            XpReward = 8,
+            CastTimeSeconds = 2f,
+            Range = 320,
+            Targeting = new GroundTileTargeting(requireOpen: false),
+            InvalidTargetMessage = "No crops there can grow any faster today.",
+            IsValidTarget = (caster, tile) =>
+            CropGrowth.GrowableTiles(caster.currentLocation, tile).Count > 0,
+            Effect = (caster, tile) =>
+            {
+                GameLocation location = caster.currentLocation;
+
+                foreach (Vector2 t in CropGrowth.GrowableTiles(location, tile))
+                    CropGrowth.Grow(location, t);
+            }
+        };
+
         // GladeTeleport
             // TODO add this
 
