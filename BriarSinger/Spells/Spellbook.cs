@@ -308,7 +308,7 @@ namespace BriarSinger.Spells
             CastTimeSeconds = 2f,
             Range = 320,
             Targeting = new GroundTileTargeting(requireOpen: false),
-            InvalidTargetMessage = "No crops there can grow any faster today.",
+            InvalidTargetMessage = "No crops there can grow any faster today.", //TODO i18n
             IsValidTarget = (caster, tile) =>
             CropGrowth.GrowableTiles(caster.currentLocation, tile).Count > 0,
             Effect = (caster, tile) =>
