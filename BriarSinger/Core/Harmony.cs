@@ -49,7 +49,14 @@ namespace BriarSinger.Core
                 original: AccessTools.DeclaredMethod(typeof(MeleeWeapon), "animateSpecialMove"),
                 prefix: new HarmonyMethod(typeof(Harmony), nameof(AnimateSpecialMove_Prefix))
                 );
+            //The fishing bite time one
+            harmony.Patch(
+                original: AccessTools.Method(typeof(FishingRod), "calculateTimeUntilFishingBite"),
+                transpiler: new HarmonyMethod(typeof(Harmony), nameof(CalculateTimeUntilFishingBite_Transpiler))
+
             //Yes I know I can do patchall, this makes it easier to exclude one for testing, I'll switch it when it's done
+
+
         }
 
         //stops the regular block and plays the PowerChord instead
@@ -131,7 +138,32 @@ namespace BriarSinger.Core
             bool blocked = CooldownHelper.IsOnCooldown(Spellbook.PowerChordSpell.Id)
                 || SpellCastAnim.IsCasting(who);
             return !blocked; //false means skip
+
+
+        //change the fishing bite time
+       public static IEnumerable<CodeInstruction> CalculateTimeUntilFishingBite_Transpiler(IEnumberable<CodeInstruction> instructions)
+        {
+            var next = AccessTools.Method(typeof(Random), nameof(Random.Next), new[] { typeof(int), typeof(int) });
+            var adjust = AccessTools.Method(typeof(Harmony), nameof(AdjustBiteMax));
+
+            var matcher = new CodeMatcher(instructions);
+            matcher.MatchStartForward(new CodeMatch(OpCodes.Callvirt, next));
+            
+            if (matcher.IsInvalid)
+            {
+                ModEntry.ModMonitor.Log("Siren's Call: can't find the bite roll, patch skipped.", LogLevel.Warn);
+            }
+
+            // holds random, min, max to turn max into the adjustment
+            matcher.Insert(new CodeInstruction(OpCodes.Call, adjust));
+            return matcher.InstructionEnumeration();
+        }
+        private const float MaxScale = 0.5f;
+        public static int AdjustBiteMax(int max)
+        {
+            if (max <= 601 || !SirensCall.IsActive(Game1.player))
+                return max; //600 min to avoid Bad Things
+            return Math.Max(601, (int)(max * MaxScale));)
         }
     }
-} 
-       
+}      

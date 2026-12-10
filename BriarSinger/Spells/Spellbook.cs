@@ -121,8 +121,22 @@ namespace BriarSinger.Spells
         // NatureBounty
         //TODO add this
 
-        // Fishing
-        //TODO add this
+        // SirenCall
+        public static SpellData<Farmer> SirensCallSpell { get; } = new SpellData<Farmer>
+        {
+            Id = "SirensCall",
+            Name = "Siren's Call", //TODO i18n
+            Description = "A tantalizing melody attracts fish. Maximum bite time is reduced.", //TODO i18n
+            ManaCost = (caster) => 0.65f * caster.GetMaxMana(),
+            CooldownSeconds = 150f,
+            XpRegard = 15,
+            Range = 0,
+            Targeting = new SelfTargeting(),
+            Effect = (caster, _) =>
+            {
+                SirensCall.Apply(caster); //TODO maybe add animation effect
+            }
+        }
 
         // Shockwave        
         public static SpellData<List<Monster>> ShockwaveSpell { get; } = new SpellData<List<Monster>>
