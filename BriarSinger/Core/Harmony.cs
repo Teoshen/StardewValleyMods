@@ -55,8 +55,6 @@ namespace BriarSinger.Core
                 transpiler: new HarmonyMethod(typeof(Harmony), nameof(CalculateTimeUntilFishingBite_Transpiler))
 
             //Yes I know I can do patchall, this makes it easier to exclude one for testing, I'll switch it when it's done
-
-
         }
 
         //stops the regular block and plays the PowerChord instead

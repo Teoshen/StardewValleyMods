@@ -119,7 +119,30 @@ namespace BriarSinger.Spells
         };
 
         // NatureBounty
-        //TODO add this
+        public static SpellData<Farmer> NaturesBountySpell { get; } = new SpellData<Farmer>
+        {
+            Id = "NaturesBounty",
+            Name = "Nature's Bounty", //TODO i18n
+            Description = "Instantly grow seasonal forage.", //TODO i18n
+            ManaCost = (caster) => 0.85f * caster.GetMaxMana(),
+            CooldownSeconds = 15f,
+            MaxCastsPerDay = 1,
+            XpReward = 8,
+            CastTimeSeconds = 2f,
+            Range = 0,
+            Targeting = new SelfTargeting(),
+            InvalidTargetMessage = "There's no room for forage here.", //TODO i18n
+            IsValidTarget = (caster, _) => NaturesBounty.ValidTiles(caster).Count > 0,
+            Effect = (caster, _) =>
+            {
+                GameLocation location = caster.currentLocation;
+
+                JuminoEffects.Burst(location, caster.Position + new Vector2(32f, 0f), 8);
+
+                foreach (Vector2 tile in NaturesBounty.ValidTiles(caster))
+                    NaturesBounty.PlaceForage(location, tile);
+            }
+        };
 
         // SirenCall
         public static SpellData<Farmer> SirensCallSpell { get; } = new SpellData<Farmer>
@@ -339,7 +362,17 @@ namespace BriarSinger.Spells
 
 
         //The static thing that collects all the spelldata
-        public static List<ISpellData> AllSpells = new() { RootsSpell, HealSpell, TimberSpell, RejuvenateSpell, ShockwaveSpell, GrassGrowthSpell, FruitTreeGrowthSpell, TreeGrowthSpell, CropGrowthSpell }; //TODO add the other spells here as I make them. PowerChordSpell is on the weapon and LeafBarrage is its own key so they are intentionally not included.
+        public static List<ISpellData> AllSpells = new() { RootsSpell, 
+                                                            HealSpell, 
+                                                            TimberSpell, 
+                                                            RejuvenateSpell, 
+                                                            ShockwaveSpell, 
+                                                            GrassGrowthSpell, 
+                                                            FruitTreeGrowthSpell, 
+                                                            TreeGrowthSpell, 
+                                                            CropGrowthSpell, 
+                                                            SirensCallSpell,
+                                                            NaturesBountySpell}; //TODO add the other spells here as I make them. PowerChordSpell is on the weapon and LeafBarrage is its own key so they are intentionally not included.
 
         public static ISpellData ActiveSpell { get; set; } = RootsSpell; //default active spell
     }
