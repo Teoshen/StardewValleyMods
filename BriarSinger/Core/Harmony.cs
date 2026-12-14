@@ -1,6 +1,7 @@
 ﻿using BriarSinger.Framework;
 using BriarSinger.Profession;
 using BriarSinger.Spells;
+using BriarSinger.Spells.Components;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using StardewModdingAPI;
@@ -52,7 +53,7 @@ namespace BriarSinger.Core
             //The fishing bite time one
             harmony.Patch(
                 original: AccessTools.Method(typeof(FishingRod), "calculateTimeUntilFishingBite"),
-                transpiler: new HarmonyMethod(typeof(Harmony), nameof(CalculateTimeUntilFishingBite_Transpiler))
+                transpiler: new HarmonyMethod(typeof(Harmony), nameof(CalculateTimeUntilFishingBite_Transpiler)));
 
             //Yes I know I can do patchall, this makes it easier to exclude one for testing, I'll switch it when it's done
         }
@@ -135,7 +136,8 @@ namespace BriarSinger.Core
 
             bool blocked = CooldownHelper.IsOnCooldown(Spellbook.PowerChordSpell.Id)
                 || SpellCastAnim.IsCasting(who);
-            return !blocked; //false means skip
+            return !blocked;
+        }//false means skip
 
 
         //change the fishing bite time
@@ -161,7 +163,7 @@ namespace BriarSinger.Core
         {
             if (max <= 601 || !SirensCall.IsActive(Game1.player))
                 return max; //600 min to avoid Bad Things
-            return Math.Max(601, (int)(max * MaxScale));)
+            return Math.Max(601, (int)(max * MaxScale));        
         }
     }
 }      

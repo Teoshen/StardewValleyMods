@@ -20,9 +20,6 @@ namespace BriarSinger.Spells.Components
             return false;
         }
 
-        public static void SpawnJuminoDance(GameLocation location, Vector2 tile)
-        {
-            //TODO add this
-        }
+       
     }
 }

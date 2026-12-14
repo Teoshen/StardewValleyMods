@@ -64,9 +64,6 @@ namespace BriarSinger.Spells.Components
             }
         }
 
-        public static void SpawnJuminoBurst(GameLocation location, Vector2 origin, List<Vector2> tiles)
-        {
-            //TODO add jumino animation here centered on the caster
-        }
+      
     }
 }

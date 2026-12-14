@@ -137,7 +137,7 @@ namespace BriarSinger.Spells
             {
                 GameLocation location = caster.currentLocation;
 
-                JuminoEffects.Burst(location, caster.Position + new Vector2(32f, 0f), 8);
+                JuminoEffects.SpawnJuminoDance(location, caster.Position + new Vector2(32f, 0f));
 
                 foreach (Vector2 tile in NaturesBounty.ValidTiles(caster))
                     NaturesBounty.PlaceForage(location, tile);
@@ -152,14 +152,14 @@ namespace BriarSinger.Spells
             Description = "A tantalizing melody attracts fish. Maximum bite time is reduced.", //TODO i18n
             ManaCost = (caster) => 0.65f * caster.GetMaxMana(),
             CooldownSeconds = 150f,
-            XpRegard = 15,
+            XpReward = 15,
             Range = 0,
             Targeting = new SelfTargeting(),
             Effect = (caster, _) =>
             {
                 SirensCall.Apply(caster); //TODO maybe add animation effect
             }
-        }
+        };
 
         // Shockwave        
         public static SpellData<List<Monster>> ShockwaveSpell { get; } = new SpellData<List<Monster>>
@@ -207,7 +207,7 @@ namespace BriarSinger.Spells
 
                 Vector2 center = new Vector2(tiles.Average(t => t.X), tiles.Average(t => t.Y));
 
-                GrassGrowth.SpawnJuminoBurst(location, caster.Position, tiles);
+                JuminoEffects.SpawnJuminoBurst(location, caster.Position, tiles);
                 GrassGrowth.SpawnGrass(location, center, tiles);
             }
         };
@@ -234,7 +234,7 @@ namespace BriarSinger.Spells
                     return;
 
                 tree.growthStage.Value++;
-                TreeGrowth.SpawnJuminoDance(location, tile);
+                JuminoEffects.SpawnJuminoDance(location, tile);
             }
         };
 
@@ -259,7 +259,7 @@ namespace BriarSinger.Spells
                 if (!FruitTreeGrowth.TryGetGrowableFruitTree(location, tile, out FruitTree tree))
                     return;
                 FruitTreeGrowth.AdvanceFruitTree(tree);
-                TreeGrowth.SpawnJuminoDance(location, tile);
+                JuminoEffects.SpawnJuminoDance(location, tile);
             }
         };
 
